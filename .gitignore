@@ -1,0 +1,41 @@
+# Build directories (CMake / Ninja)
+build/
+out/
+CMakeFiles/
+CMakeCache.txt
+build.ninja
+compile_commands.json
+.cache/
+
+# PSP build outputs & staged binaries
+bin/psp/
+EBOOT.PBP
+OptiCraft.prx
+PARAM.SFO
+*.elf
+*.prx
+*.o
+*.a
+*.pbp
+
+# Logs & dumps
+*.log
+debug.log
+
+# Backups & temp files
+*.bak
+*.orig
+*.rej
+*.tmp
+*~
+*.swp
+
+# OS / IDE / extension runtime junk
+.DS_Store
+Thumbs.db
+.vscode/
+.vs/
+*.user
+.github/modernize/
+assets.pak
+**/assets.pak
