@@ -1,4 +1,4 @@
-**MESSAGE: This port is now EOL. There will not be any updates to it. It is at an aceptable place but others have done works on more up to date code bases. This will not be maintained.**
+**MESSAGE: This port is now EOL. There will not be any updates to it. It is at an aceptable place but other ports have been based on more up to date code bases. This will not be maintained.**
 <p align="center">
   <img src="https://ocheritage.vercel.app/images/title.png" width="480" alt="LiberNT">
 </p>
