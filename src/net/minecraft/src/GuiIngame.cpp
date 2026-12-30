@@ -2061,7 +2061,7 @@ void GuiIngame::renderVignette(float_t brightness, int_t w, int_t h)
 	float_t f = 1.0f - brightness;
 	if (f < 0.0f) f = 0.0f;
 	if (f > 1.0f) f = 1.0f;
-	prevVignetteBrightness += (f - prevVignetteBrightness) * 0.01f;
+	prevVignetteBrightness += (f - prevVignetteBrightness) * 0.25f;
 	renderDisable(RenderCapability::DepthTest);
 	renderDepthMask(false);
 	renderBlendFunc(RenderBlendFactor::Zero, RenderBlendFactor::OneMinusSrcColor);

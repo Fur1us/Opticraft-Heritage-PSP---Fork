@@ -287,13 +287,18 @@ RenderGlobal::RenderGlobal(Minecraft *minecraft, RenderEngine *renderengine)
 	float f = 16.0f;
 
 #if PLATFORM_PSP
-		const float skyMin = (float)(-byte1 * i);
-		const float skyMax = (float)(byte1 * i + byte1);
+		const int_t pspStep = 128;
 		tessellator->startDrawingQuads();
-		tessellator->addVertex(skyMin, f, skyMin);
-		tessellator->addVertex(skyMax, f, skyMin);
-		tessellator->addVertex(skyMax, f, skyMax);
-		tessellator->addVertex(skyMin, f, skyMax);
+		for (int_t j = -byte1 * i; j <= byte1 * i; j += pspStep)
+		{
+			for (int_t l = -byte1 * i; l <= byte1 * i; l += pspStep)
+			{
+				tessellator->addVertex((float)j, f, (float)l);
+				tessellator->addVertex((float)(j + pspStep), f, (float)l);
+				tessellator->addVertex((float)(j + pspStep), f, (float)(l + pspStep));
+				tessellator->addVertex((float)j, f, (float)(l + pspStep));
+			}
+		}
 		tessellator->draw();
 #else
 	for (int_t j = -byte1 * i; j <= byte1 * i; j += byte1)
@@ -317,10 +322,16 @@ RenderGlobal::RenderGlobal(Minecraft *minecraft, RenderEngine *renderengine)
 	tessellator->startDrawingQuads();
 
 #if PLATFORM_PSP
-		tessellator->addVertex(skyMax, f, skyMin);
-		tessellator->addVertex(skyMin, f, skyMin);
-		tessellator->addVertex(skyMin, f, skyMax);
-		tessellator->addVertex(skyMax, f, skyMax);
+		for (int_t k = -byte1 * i; k <= byte1 * i; k += pspStep)
+		{
+			for (int_t l = -byte1 * i; l <= byte1 * i; l += pspStep)
+			{
+				tessellator->addVertex((float)(k + pspStep), f, (float)l);
+				tessellator->addVertex((float)k, f, (float)l);
+				tessellator->addVertex((float)k, f, (float)(l + pspStep));
+				tessellator->addVertex((float)(k + pspStep), f, (float)(l + pspStep));
+			}
+		}
 #else
 	for (int_t k = -byte1 * i; k <= byte1 * i; k += byte1)
 	{
@@ -2068,6 +2079,7 @@ void RenderGlobal::renderSky(float f)
 		renderBlendFunc(RenderBlendFactor::SrcAlpha, RenderBlendFactor::OneMinusSrcAlpha);
 		RenderHelper::disableStandardItemLighting();
 		renderDepthMask(false);
+		renderDisable(RenderCapability::DepthTest);
 		renderBindTexture(renderEngine->getTexture("/misc/tunnel.png"));
 		Tessellator *tessellator = &Tessellator::instance;
 		float endSkyRed = 24.0f / 255.0f;
@@ -2099,6 +2111,7 @@ void RenderGlobal::renderSky(float f)
 			renderPopMatrix();
 		}
 
+		renderEnable(RenderCapability::DepthTest);
 		renderDepthMask(true);
 		renderEnable(RenderCapability::Texture2D);
 		renderEnable(RenderCapability::AlphaTest);
@@ -2131,6 +2144,7 @@ void RenderGlobal::renderSky(float f)
 	Tessellator *tessellator = &Tessellator::instance;
 
 	renderDepthMask(false);
+	renderDisable(RenderCapability::DepthTest);
 #if PLATFORM_PSP
 	// PSP's short fog range fades the large, tiled sky plane by tile distance,
 	// creating visible blue squares. Keep the backdrop uniformly sky-colored.
@@ -2144,7 +2158,9 @@ void RenderGlobal::renderSky(float f)
 #if defined(PS2_PLATFORM) || defined(WII_PLATFORM) || defined(CTR_PLATFORM)
 		renderStaticMeshDraw(skyMesh);
 #else
+		#if !PLATFORM_PSP
 		renderCallDisplayList(glSkyList);
+#endif
 #endif
 	}
 	renderDisable(RenderCapability::Fog);
@@ -2156,7 +2172,7 @@ void RenderGlobal::renderSky(float f)
 
 	float *af = worldObj->worldProvider->calcSunriseSunsetColors(worldObj->getCelestialAngle(f), f);
 
-	if (af != nullptr && Config::isSunMoonEnabled())
+	if (!PLATFORM_PSP && af != nullptr && Config::isSunMoonEnabled())
 	{
 		renderDisable(RenderCapability::Texture2D);
 		renderShadeModel(RenderShadeModel::Smooth);
@@ -2226,16 +2242,26 @@ void RenderGlobal::renderSky(float f)
 
 	if (Config::isSunMoonEnabled())
 	{
+#if PLATFORM_PSP
+		float f15 = 15.0f;
+		const float skyDist = 50.0f;
+#else
 		float f15 = 30.0f;
+		const float skyDist = 100.0f;
+#endif
 		renderBindTexture(renderEngine->getTexture("/terrain/sun.png"));
 		tessellator->startDrawingQuads();
-		tessellator->addVertexWithUV(-f15, 100.0f, -f15, 0.0f, 0.0f);
-		tessellator->addVertexWithUV(f15, 100.0f, -f15, 1.0f, 0.0f);
-		tessellator->addVertexWithUV(f15, 100.0f, f15, 1.0f, 1.0f);
-		tessellator->addVertexWithUV(-f15, 100.0f, f15, 0.0f, 1.0f);
+		tessellator->addVertexWithUV(-f15, skyDist, -f15, 0.0f, 0.0f);
+		tessellator->addVertexWithUV(f15, skyDist, -f15, 1.0f, 0.0f);
+		tessellator->addVertexWithUV(f15, skyDist, f15, 1.0f, 1.0f);
+		tessellator->addVertexWithUV(-f15, skyDist, f15, 0.0f, 1.0f);
 		tessellator->draw();
 
+#if PLATFORM_PSP
+		f15 = 10.0f;
+#else
 		f15 = 20.0f;
+#endif
 		renderBindTexture(renderEngine->getTexture("/terrain/moon_phases.png"));
 		const int_t moonPhase = worldObj->getMoonPhase(f);
 		const int_t moonPhaseColumn = moonPhase % 4;
@@ -2245,10 +2271,10 @@ void RenderGlobal::renderSky(float f)
 		const float_t moonU1 = (float_t)(moonPhaseColumn + 1) / 4.0f;
 		const float_t moonV1 = (float_t)(moonPhaseRow + 1) / 2.0f;
 		tessellator->startDrawingQuads();
-		tessellator->addVertexWithUV(-f15, -100.0f, f15, moonU1, moonV1);
-		tessellator->addVertexWithUV(f15, -100.0f, f15, moonU0, moonV1);
-		tessellator->addVertexWithUV(f15, -100.0f, -f15, moonU0, moonV0);
-		tessellator->addVertexWithUV(-f15, -100.0f, -f15, moonU1, moonV0);
+		tessellator->addVertexWithUV(-f15, -skyDist, f15, moonU1, moonV1);
+		tessellator->addVertexWithUV(f15, -skyDist, f15, moonU0, moonV1);
+		tessellator->addVertexWithUV(f15, -skyDist, -f15, moonU0, moonV0);
+		tessellator->addVertexWithUV(-f15, -skyDist, -f15, moonU1, moonV0);
 		tessellator->draw();
 	}
 
@@ -2280,6 +2306,7 @@ void RenderGlobal::renderSky(float f)
 	Vec3D *playerPosition = mc->thePlayer->getPosition(f);
 	double horizonOffset = playerPosition->yCoord - worldObj->getSeaLevel();
 
+#if !PLATFORM_PSP
 	if (Config::isSkyEnabled() && horizonOffset < 0.0)
 	{
 		renderPushMatrix();
@@ -2287,7 +2314,9 @@ void RenderGlobal::renderSky(float f)
 #if defined(PS2_PLATFORM) || defined(WII_PLATFORM) || defined(CTR_PLATFORM)
 		renderStaticMeshDraw(skyMesh2);
 #else
+		#if !PLATFORM_PSP
 		renderCallDisplayList(glSkyList2);
+#endif
 #endif
 		renderPopMatrix();
 
@@ -2318,6 +2347,7 @@ void RenderGlobal::renderSky(float f)
 		tessellator->addVertex(voidHalfWidth, voidTop, -voidHalfWidth);
 		tessellator->draw();
 	}
+#endif
 
 	if (worldObj->worldProvider->hasSkyColorBlend())
 		renderColor3f(f1 * 0.2f + 0.04f, f2 * 0.2f + 0.04f, f3 * 0.6f + 0.1f);
@@ -2331,11 +2361,14 @@ void RenderGlobal::renderSky(float f)
 #if defined(PS2_PLATFORM) || defined(WII_PLATFORM) || defined(CTR_PLATFORM)
 		renderStaticMeshDraw(skyMesh2);
 #else
+		#if !PLATFORM_PSP
 		renderCallDisplayList(glSkyList2);
+#endif
 #endif
 		renderPopMatrix();
 	}
 	renderEnable(RenderCapability::Texture2D);
+	renderEnable(RenderCapability::DepthTest);
 	renderDepthMask(true);
 }
 

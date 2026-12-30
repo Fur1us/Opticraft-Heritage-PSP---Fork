@@ -64,7 +64,7 @@ static int_t getBakedGrassSideTile(float r, float g, float b)
                 { 106.0f / 255.0f, 112.0f / 255.0f,  57.0f / 255.0f }, // 244: swamp
                 {  89.0f / 255.0f, 201.0f / 255.0f,  60.0f / 255.0f }, // 245: jungle
         };
-        int_t bestSlot = 240;
+        int_t bestSlot = 231;
 		float bestDist = 1e9f;
         for (int_t idx = 0; idx < 6; ++idx)
         {
@@ -75,7 +75,7 @@ static int_t getBakedGrassSideTile(float r, float g, float b)
                 if (d < bestDist)
                 {
                         bestDist = d;
-                        bestSlot = 240 + idx;
+                        bestSlot = 231 + idx;
                 }
         }
         return bestSlot;
@@ -722,7 +722,7 @@ bool RenderBlocks::renderSimpleOpaqueCubeWithColorMultiplierLegacy(Block *block,
 			if (texture == 68)
 				texture = Config::getSideSnowGrassTexture(blockAccess, i, j, k, 2);
 		}
-		if (fancyGrass && texture == 3 && overrideBlockTexture < 0)
+		if (texture == 3 && overrideBlockTexture < 0)
 			texture = getBakedGrassSideTile(red, green, blue);
 		renderLegacyFace(2, texture);
 		rendered = true;
@@ -742,7 +742,7 @@ bool RenderBlocks::renderSimpleOpaqueCubeWithColorMultiplierLegacy(Block *block,
 			if (texture == 68)
 				texture = Config::getSideSnowGrassTexture(blockAccess, i, j, k, 3);
 		}
-		if (fancyGrass && texture == 3 && overrideBlockTexture < 0)
+		if (texture == 3 && overrideBlockTexture < 0)
 			texture = getBakedGrassSideTile(red, green, blue);
 		renderLegacyFace(3, texture);
 		rendered = true;
@@ -762,7 +762,7 @@ bool RenderBlocks::renderSimpleOpaqueCubeWithColorMultiplierLegacy(Block *block,
 			if (texture == 68)
 				texture = Config::getSideSnowGrassTexture(blockAccess, i, j, k, 4);
 		}
-		if (fancyGrass && texture == 3 && overrideBlockTexture < 0)
+		if (texture == 3 && overrideBlockTexture < 0)
 			texture = getBakedGrassSideTile(red, green, blue);
 		renderLegacyFace(4, texture);
 		rendered = true;
@@ -782,7 +782,7 @@ bool RenderBlocks::renderSimpleOpaqueCubeWithColorMultiplierLegacy(Block *block,
 			if (texture == 68)
 				texture = Config::getSideSnowGrassTexture(blockAccess, i, j, k, 5);
 		}
-		if (fancyGrass && texture == 3 && overrideBlockTexture < 0)
+		if (texture == 3 && overrideBlockTexture < 0)
 			texture = getBakedGrassSideTile(red, green, blue);
 		renderLegacyFace(5, texture);
 		rendered = true;
@@ -3204,7 +3204,7 @@ bool RenderBlocks::renderStandardBlockWithAmbientOcclusion(Block *block, int_t i
 		colorBlueTopRight *= f27;
 		int_t l = block->getBlockTexture(blockAccess, i, j, k, 2);
 		l = fixAoSideGrassTexture(l, i, j, k, 2, f, f1, f2);
-		if (fancyGrass && l == 3 && overrideBlockTexture < 0)
+		if (l == 3 && overrideBlockTexture < 0)
 			l = getBakedGrassSideTile(f, f1, f2);
 		renderEastFace(block, i, j, k, l);
 		flag = true;
@@ -3300,7 +3300,7 @@ bool RenderBlocks::renderStandardBlockWithAmbientOcclusion(Block *block, int_t i
 		colorBlueTopRight *= f28;
 		int_t i1 = block->getBlockTexture(blockAccess, i, j, k, 3);
 		i1 = fixAoSideGrassTexture(i1, i, j, k, 3, f, f1, f2);
-		if (fancyGrass && i1 == 3 && overrideBlockTexture < 0)
+		if (i1 == 3 && overrideBlockTexture < 0)
 			i1 = getBakedGrassSideTile(f, f1, f2);
 		renderWestFace(block, i, j, k, i1);
 		flag = true;
@@ -3396,7 +3396,7 @@ bool RenderBlocks::renderStandardBlockWithAmbientOcclusion(Block *block, int_t i
 		colorBlueTopRight *= f29;
 		int_t j1 = block->getBlockTexture(blockAccess, i, j, k, 4);
 		j1 = fixAoSideGrassTexture(j1, i, j, k, 4, f, f1, f2);
-		if (fancyGrass && j1 == 3 && overrideBlockTexture < 0)
+		if (j1 == 3 && overrideBlockTexture < 0)
 			j1 = getBakedGrassSideTile(f, f1, f2);
 		renderNorthFace(block, i, j, k, j1);
 		flag = true;
@@ -3492,7 +3492,7 @@ bool RenderBlocks::renderStandardBlockWithAmbientOcclusion(Block *block, int_t i
 		colorBlueTopRight *= f30;
 		int_t k1 = block->getBlockTexture(blockAccess, i, j, k, 5);
 		k1 = fixAoSideGrassTexture(k1, i, j, k, 5, f, f1, f2);
-		if (fancyGrass && k1 == 3 && overrideBlockTexture < 0)
+		if (k1 == 3 && overrideBlockTexture < 0)
 			k1 = getBakedGrassSideTile(f, f1, f2);
 		renderSouthFace(block, i, j, k, k1);
 		flag = true;
@@ -3598,7 +3598,7 @@ bool RenderBlocks::renderStandardBlockWithColorMultiplier(Block *block, int_t i,
 			if (l == 68)
 				l = Config::getSideSnowGrassTexture(blockAccess, i, j, k, 2);
 		}
-		if (fancyGrass && l == 3 && overrideBlockTexture < 0)
+		if (l == 3 && overrideBlockTexture < 0)
 			l = getBakedGrassSideTile(f, f1, f2);
 		renderEastFace(block, i, j, k, l);
 		flag = true;
@@ -3619,7 +3619,7 @@ bool RenderBlocks::renderStandardBlockWithColorMultiplier(Block *block, int_t i,
 			if (i1 == 68)
 				i1 = Config::getSideSnowGrassTexture(blockAccess, i, j, k, 3);
 		}
-		if (fancyGrass && i1 == 3 && overrideBlockTexture < 0)
+		if (i1 == 3 && overrideBlockTexture < 0)
 			i1 = getBakedGrassSideTile(f, f1, f2);
 		renderWestFace(block, i, j, k, i1);
 		flag = true;
@@ -3640,7 +3640,7 @@ bool RenderBlocks::renderStandardBlockWithColorMultiplier(Block *block, int_t i,
 			if (j1 == 68)
 				j1 = Config::getSideSnowGrassTexture(blockAccess, i, j, k, 4);
 		}
-		if (fancyGrass && j1 == 3 && overrideBlockTexture < 0)
+		if (j1 == 3 && overrideBlockTexture < 0)
 			j1 = getBakedGrassSideTile(f, f1, f2);
 		renderNorthFace(block, i, j, k, j1);
 		flag = true;
@@ -3661,7 +3661,7 @@ bool RenderBlocks::renderStandardBlockWithColorMultiplier(Block *block, int_t i,
 			if (k1 == 68)
 				k1 = Config::getSideSnowGrassTexture(blockAccess, i, j, k, 5);
 		}
-		if (fancyGrass && k1 == 3 && overrideBlockTexture < 0)
+		if (k1 == 3 && overrideBlockTexture < 0)
 			k1 = getBakedGrassSideTile(f, f1, f2);
 		renderSouthFace(block, i, j, k, k1);
 		flag = true;

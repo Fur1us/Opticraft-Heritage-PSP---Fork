@@ -384,7 +384,7 @@ static void bakeBiomeGrassSideTiles(BufferedImage *terrain)
 
         for (int_t b = 0; b < 6; ++b)
         {
-                const int_t slot = 240  + b;
+                const int_t slot = 231 + b;
                 const int_t dstX = (slot & 0xf) * tileSize;
                 const int_t dstY = (slot >> 4) * tileSize;
                 const unsigned char pr = kPalette[b][0];

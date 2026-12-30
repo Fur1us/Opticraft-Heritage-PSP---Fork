@@ -39,3 +39,4 @@ Thumbs.db
 .github/modernize/
 assets.pak
 **/assets.pak
+*.bak*

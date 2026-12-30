@@ -453,7 +453,7 @@ void RenderItem::renderItemIntoGUI(FontRenderer* fontrenderer, RenderEngine* ren
     // the GS blend equation and render as garbage on PS2.
     if (itemstack->hasEffect()) {
 #if PLATFORM_PSP
-        renderDepthFunc(RenderCompare::Equal);
+        renderDepthFunc(RenderCompare::LessEqual);
 #else
         renderDepthFunc(RenderCompare::Greater);
 #endif
@@ -465,7 +465,7 @@ void RenderItem::renderItemIntoGUI(FontRenderer* fontrenderer, RenderEngine* ren
 #endif
         renderEnable(RenderCapability::Blend);
 #if PLATFORM_PSP
-        renderBlendFunc(RenderBlendFactor::SrcColor, RenderBlendFactor::One);
+        renderBlendFunc(RenderBlendFactor::SrcAlpha, RenderBlendFactor::One);
         renderColor4f(0.5f, 0.25f, 0.8f, 1.0f);
 #else
         renderBlendFunc(RenderBlendFactor::DstColor, RenderBlendFactor::DstColor);
@@ -495,7 +495,7 @@ void RenderItem::renderGuiItemGlint(int seed, int x, int y, int width, int heigh
     Tessellator* tessellator = &Tessellator::instance;
     for (int pass = 0; pass < 2; ++pass) {
 #if PLATFORM_PSP
-        renderBlendFunc(RenderBlendFactor::SrcColor, RenderBlendFactor::One);
+        renderBlendFunc(RenderBlendFactor::SrcAlpha, RenderBlendFactor::One);
         renderColor4f(0.5f, 0.25f, 0.8f, 1.0f);
 #else
         renderBlendFunc(RenderBlendFactor::SrcColor, RenderBlendFactor::One);

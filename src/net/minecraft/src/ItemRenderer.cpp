@@ -172,9 +172,9 @@ void ItemRenderer::renderItem(EntityLiving* entityliving, ItemStack* itemstack, 
             renderBindTexture(mc->renderEngine->getTexture("%blur%/misc/glint.png"));
             renderEnable(RenderCapability::Blend);
 #if PLATFORM_PSP
-            renderBlendFunc(RenderBlendFactor::SrcColor, RenderBlendFactor::One);
-            const float tint = 0.76f;
-            renderColor4f(0.5f * tint, 0.25f * tint, 0.8f * tint, 1.0f);
+            renderBlendFunc(RenderBlendFactor::SrcAlpha, RenderBlendFactor::One);
+            const float tint = 0.55f;
+            renderColor4f(0.5f * tint, 0.25f * tint, 0.8f * tint, 0.6f);
 #else
             renderBlendFunc(RenderBlendFactor::SrcColor, RenderBlendFactor::One);
             const float tint = 0.76f;
